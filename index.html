@@ -118,6 +118,8 @@
     .copy-btn:hover { background: #315270; }
     .copy-feedback { min-height: 18px; margin-top: 4px; color: var(--mint); font-size: 11px; }
     .folder-tree { margin: 12px 0 0; padding: 14px 16px; overflow-x: auto; border: 1px solid #e5ebf1; border-radius: 14px; color: #31465f; background: #f8fafc; font: 12px/1.85 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .code-panel { position: relative; margin-top: 12px; }
+    .code-sample { margin: 0; padding: 14px 48px 14px 14px; overflow: auto; border-radius: 13px; color: #e5f4ff; background: #11243a; font: 11px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre; tab-size: 4; }
     .ide-card { display: flex; gap: 14px; align-items: start; }
     .ide-card .icon-box { flex: 0 0 auto; }
     .ide-card .badge { margin-top: 10px; }
@@ -240,10 +242,11 @@
         <button class="nav-link active" data-target="overview"><span class="nav-num">01</span> เริ่มที่นี่</button>
         <button class="nav-link" data-target="setup"><span class="nav-num">02</span> เตรียม Pi</button>
         <button class="nav-link" data-target="folders"><span class="nav-num">03</span> สร้างพื้นที่งาน</button>
-        <button class="nav-link" data-target="dataset"><span class="nav-num">04</span> จัดชุดภาพ</button>
-        <button class="nav-link" data-target="ai-choice"><span class="nav-num">05</span> เลือกงาน AI</button>
-        <button class="nav-link" data-target="build"><span class="nav-num">06</span> ลงมือสร้าง</button>
-        <button class="nav-link" data-target="privacy"><span class="nav-num">07</span> ใช้ภาพอย่างรับผิดชอบ</button>
+        <button class="nav-link" data-target="code-lab"><span class="nav-num">04</span> ทดลองโค้ด</button>
+        <button class="nav-link" data-target="dataset"><span class="nav-num">05</span> จัดชุดภาพ</button>
+        <button class="nav-link" data-target="ai-choice"><span class="nav-num">06</span> เลือกงาน AI</button>
+        <button class="nav-link" data-target="build"><span class="nav-num">07</span> ลงมือสร้าง</button>
+        <button class="nav-link" data-target="privacy"><span class="nav-num">08</span> ใช้ภาพอย่างรับผิดชอบ</button>
       </nav>
       <div class="sidebar-note"><strong>ทีม AISOS ทำอะไร?</strong>สร้างต้นแบบที่รับภาพจากกล้อง วิเคราะห์ผล แล้วแสดงหรือเล่นเสียงแจ้งเตือน โดยเริ่มจากข้อมูลทดลองก่อน</div>
     </aside>
@@ -284,7 +287,7 @@ getconf LONG_BIT</code><button class="copy-btn" data-copy="python3 --version\nge
           </article>
           <article class="card">
             <div class="icon-box coral">🧰</div><h3>เริ่มด้วย Thonny</h3>
-            <p>Thonny เหมาะกับการเริ่มเขียน Python บนจอ Raspberry Pi โดยตรง ส่วน SSH เป็น Terminal ระยะไกล และ VS Code ผ่าน SSH เหมาะเมื่อเริ่มคุ้นกับการเขียนโค้ดแล้ว</p>
+            <p>เริ่มเขียนและรันโค้ดด้วย Thonny บน Desktop โดยเลือก interpreter ของ AISOS; ใช้ Terminal สำหรับติดตั้งแพ็กเกจ ตรวจอุปกรณ์ และแก้ปัญหา ส่วน SSH เป็นทางเลือกเมื่อทำงานจากคอมพิวเตอร์อีกเครื่อง</p>
             <div class="steps-list" style="margin-top:12px">
               <div class="step-row"><span class="step-index">1</span><div><strong>เปิด Thonny</strong><p>เมนู Programming → Thonny</p></div></div>
               <div class="step-row"><span class="step-index">2</span><div><strong>เลือก Python environment</strong><p>เมนูมุมล่างขวา → Configure interpreter → เลือก .venv ของ AISOS</p></div></div>
@@ -296,7 +299,8 @@ getconf LONG_BIT</code><button class="copy-btn" data-copy="python3 --version\nge
           <div class="icon-box">🔧</div><h3>ติดตั้งของพื้นฐานหนึ่งครั้ง</h3>
           <p>รันใน Terminal บน Pi ด้วยบัญชีผู้ดูแลระบบ จากนั้นนักเรียนทำงานในโฟลเดอร์ของตนเอง</p>
           <div class="command-box"><code>sudo apt update
-sudo apt install -y python3-full python3-opencv</code><button class="copy-btn" data-copy="sudo apt update\nsudo apt install -y python3-full python3-opencv">คัดลอก</button></div>
+sudo apt install -y python3-full python3-opencv v4l-utils alsa-utils</code><button class="copy-btn" data-copy="sudo apt update\nsudo apt install -y python3-full python3-opencv v4l-utils alsa-utils">คัดลอก</button></div>
+          <p>ติดตั้ง OpenCV และเครื่องมือตรวจกล้อง/เสียงผ่าน <code>apt</code> ก่อน ส่วนแพ็กเกจ Python อื่น ๆ ให้ติดตั้งใน <code>.venv</code> เท่านั้น</p>
           <div class="copy-feedback" aria-live="polite"></div>
           <div class="checkpoint"><span>ภารกิจ: ตรวจ Python และเตรียม Thonny ให้เปิดได้</span><button class="done-btn" data-checkpoint="setup">ทำภารกิจนี้แล้ว</button></div>
         </article>
@@ -318,7 +322,7 @@ python3 -m venv --system-site-packages .venv</code><button class="copy-btn" data
 ├── models/          ไฟล์โมเดลที่ผ่านการเลือกแล้ว
 ├── logs/            บันทึกผลการทดสอบ
 └── .venv/           ห้องแยกแพ็กเกจ Python</div>
-          <div class="callout"><span aria-hidden="true">🧪</span><div><strong>จุดตรวจ:</strong> หลังสร้าง .venv ให้ลองคำสั่ง <code>source .venv/bin/activate</code> แล้วใน Thonny เลือก interpreter ที่ <code>~/AISOS/.venv/bin/python3</code></div></div>
+          <div class="callout"><span aria-hidden="true">🧪</span><div><strong>จุดตรวจ:</strong> ก่อนรันโปรแกรมใน Terminal ใหม่ ให้เข้า <code>~/AISOS</code> แล้วเปิด .venv ด้วย <code>source .venv/bin/activate</code>; ถ้าใช้ Thonny ให้เลือก interpreter ที่ <code>~/AISOS/.venv/bin/python3</code></div></div>
           <div class="checkpoint"><span>ภารกิจ: สร้างโฟลเดอร์และเลือก .venv ใน Thonny</span><button class="done-btn" data-checkpoint="folders">ทำภารกิจนี้แล้ว</button></div>
         </article>
         <div class="grid two" style="margin-top:14px">
@@ -327,8 +331,153 @@ python3 -m venv --system-site-packages .venv</code><button class="copy-btn" data
         </div>
       </section>
 
+      <section id="code-lab">
+        <div class="section-head"><div><div class="section-kicker">03 · CODE LAB</div><h2>ทดลองโค้ดกับอุปกรณ์จริง</h2><p class="section-sub">ทำให้สภาพแวดล้อม กล้อง และลำโพงผ่านทีละด่านก่อนเริ่มฝึก AI ทุกตัวอย่างทำงานได้จาก Terminal แม้ Pi จะไม่มี Desktop</p></div><span class="badge">บันทึกภาพไว้ในเครื่อง</span></div>
+        <div class="callout"><span aria-hidden="true">🧭</span><div><strong>เป้าหมายของบทนี้:</strong> เห็นคำว่า OpenCV พร้อมเลขเวอร์ชัน, ได้ไฟล์ภาพ <code>camera_test.jpg</code> และได้ยินเสียงสั้นจากลำโพง USB ก่อนทำภารกิจถัดไป</div></div>
+        <div class="grid two" style="margin-top:14px">
+          <article class="card">
+            <div class="icon-box blue">🧪</div><h3>ด่าน 1 · เปิดใช้ Environment</h3>
+            <p>ทำครั้งแรกหลังติดตั้งแพ็กเกจ และทำคำสั่ง activate ทุกครั้งที่เปิด Terminal ใหม่</p>
+            <div class="command-box"><code>cd ~/AISOS
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+python -c "import cv2; print('OpenCV', cv2.__version__)"</code><button class="copy-btn" data-copy="cd ~/AISOS\npython3 -m venv --system-site-packages .venv\nsource .venv/bin/activate\npython -c &quot;import cv2; print('OpenCV', cv2.__version__)&quot;">คัดลอก</button></div>
+            <div class="copy-feedback" aria-live="polite"></div>
+            <p><strong>ผ่านเมื่อ:</strong> คำสั่งสุดท้ายแสดง <code>OpenCV</code> และเลขเวอร์ชัน โดยไม่ขึ้น <code>ModuleNotFoundError</code></p>
+          </article>
+          <article class="card">
+            <div class="icon-box coral">🔎</div><h3>ตรวจว่าระบบเห็นกล้อง</h3>
+            <p>เสียบกล้อง USB แล้วตรวจชื่ออุปกรณ์ก่อนเขียนโปรแกรม</p>
+            <div class="command-box"><code>v4l2-ctl --list-devices
+ls -l /dev/video*</code><button class="copy-btn" data-copy="v4l2-ctl --list-devices\nls -l /dev/video*">คัดลอก</button></div>
+            <div class="copy-feedback" aria-live="polite"></div>
+            <p>กล้อง USB ทั่วไปใช้ OpenCV ผ่าน V4L2 ไม่ต้องใช้ไลบรารี <code>Picamera2</code> ซึ่งเน้นกล้องที่ต่อสายแพเข้าบอร์ด</p>
+          </article>
+        </div>
+        <article class="card" style="margin-top:14px">
+          <div class="icon-box blue">📷</div><h3>ด่าน 2 · เขียนโปรแกรมถ่ายภาพหนึ่งภาพ</h3>
+          <p>สร้างไฟล์ <code>camera/camera_test.py</code> แล้ววางโค้ดนี้ในไฟล์ จากนั้นบันทึกก่อนรัน ถ้าใช้ Thonny ให้เปิดไฟล์นี้จากโฟลเดอร์ AISOS แล้วกด Run</p>
+          <div class="callout"><span aria-hidden="true">🔒</span><div><strong>ภาพทดสอบ:</strong> หันกล้องไปที่สิ่งของหรือกำแพงก่อน อย่าใช้ใบหน้านักเรียนทดสอบ และอย่าอัปโหลดภาพที่กล้องบันทึกขึ้นเว็บไซต์สาธารณะ</div></div>
+          <div class="steps-list" style="margin-top:12px">
+            <div class="step-row"><span class="step-index">1</span><div><strong>เปิดไฟล์สำหรับแก้ไข</strong><p>ใน Terminal ใช้ <code>nano camera/camera_test.py</code> หรือเปิดไฟล์เดียวกันใน Thonny ถ้า Desktop พร้อมใช้งาน</p></div></div>
+            <div class="step-row"><span class="step-index">2</span><div><strong>วางโค้ดและบันทึก</strong><p>ถ้าใช้ nano กด Ctrl+O, Enter แล้ว Ctrl+X เพื่อกลับ Terminal</p></div></div>
+          </div>
+          <div class="code-panel">
+            <pre class="code-sample"><code id="camera-source">from pathlib import Path
+import argparse
+import cv2
+
+PROJECT = Path(__file__).resolve().parents[1]
+IMAGE_PATH = PROJECT / "data" / "sample" / "camera_test.jpg"
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--preview", action="store_true", help="แสดงภาพบน Desktop")
+args = parser.parse_args()
+
+camera = cv2.VideoCapture(0, cv2.CAP_V4L2)
+if not camera.isOpened():
+    raise SystemExit("ไม่พบกล้อง: ตรวจสาย USB แล้วลอง v4l2-ctl --list-devices")
+
+try:
+    camera.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+    camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+    frame = None
+    for _ in range(10):
+        ok, frame = camera.read()
+        if ok and frame is not None:
+            break
+
+    if frame is None or not ok:
+        raise SystemExit("เปิดกล้องได้ แต่รับภาพไม่สำเร็จ")
+
+    IMAGE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if not cv2.imwrite(str(IMAGE_PATH), frame):
+        raise SystemExit("บันทึกภาพไม่สำเร็จ")
+
+    height, width = frame.shape[:2]
+    print(f"บันทึกภาพแล้ว: {IMAGE_PATH}")
+    print(f"ขนาดภาพจริง: {width} x {height}")
+
+    if args.preview:
+        cv2.imshow("AISOS camera test", frame)
+        print("กดปุ่มใดก็ได้บนหน้าต่างภาพเพื่อปิด")
+        cv2.waitKey(0)
+        cv2.destroyAllWindows()
+finally:
+    camera.release()</code></pre>
+            <button class="copy-btn" data-copy-target="camera-source">คัดลอกโค้ด</button>
+          </div>
+          <div class="copy-feedback" aria-live="polite"></div>
+          <p>รันแบบปกติเพื่อบันทึกภาพ; เพิ่ม <code>--preview</code> เฉพาะเมื่อรันจาก Terminal บน Desktop และต้องการเปิดหน้าต่างภาพ</p>
+          <div class="command-box"><code>cd ~/AISOS
+source .venv/bin/activate
+python camera/camera_test.py
+python camera/camera_test.py --preview</code><button class="copy-btn" data-copy="cd ~/AISOS\nsource .venv/bin/activate\npython camera/camera_test.py\npython camera/camera_test.py --preview">คัดลอก</button></div>
+          <div class="copy-feedback" aria-live="polite"></div>
+          <div class="checkpoint"><span>ผ่านเมื่อไฟล์ <code>data/sample/camera_test.jpg</code> ถูกสร้างและเปิดดูได้</span><button class="done-btn" data-checkpoint="camera-test">ผ่านด่านกล้องแล้ว</button></div>
+        </article>
+        <article class="card" style="margin-top:14px">
+          <div class="icon-box coral">🔊</div><h3>ด่าน 3 · สร้างและเล่นเสียงทดสอบ</h3>
+          <p>สร้างไฟล์ <code>voice_alert/audio_test.py</code> เพื่อสร้างเสียง beep สั้น ๆ แล้วส่งไปเล่นผ่านอุปกรณ์เสียงเริ่มต้นของ Pi ถ้าใช้ Thonny ให้เปิดไฟล์ใหม่ วางโค้ด แล้วบันทึกในโฟลเดอร์นี้</p>
+          <div class="code-panel">
+            <pre class="code-sample"><code id="audio-source">from pathlib import Path
+import math
+import shutil
+import struct
+import subprocess
+import wave
+
+PROJECT = Path(__file__).resolve().parents[1]
+WAV_PATH = PROJECT / "data" / "sample" / "audio_test.wav"
+SAMPLE_RATE = 44100
+FREQUENCY = 880
+DURATION = 0.5
+VOLUME = 12000
+
+WAV_PATH.parent.mkdir(parents=True, exist_ok=True)
+frames = b"".join(
+    struct.pack("&lt;h", int(VOLUME * math.sin(2 * math.pi * FREQUENCY * n / SAMPLE_RATE)))
+    for n in range(int(SAMPLE_RATE * DURATION))
+)
+
+with wave.open(str(WAV_PATH), "wb") as audio_file:
+    audio_file.setnchannels(1)
+    audio_file.setsampwidth(2)
+    audio_file.setframerate(SAMPLE_RATE)
+    audio_file.writeframes(frames)
+
+print(f"สร้างไฟล์เสียงแล้ว: {WAV_PATH}")
+player = shutil.which("aplay")
+if player:
+    subprocess.run([player, str(WAV_PATH)], check=False)
+else:
+    print("ยังไม่พบ aplay: ติดตั้งด้วย sudo apt install alsa-utils")</code></pre>
+            <button class="copy-btn" data-copy-target="audio-source">คัดลอกโค้ด</button>
+          </div>
+          <div class="copy-feedback" aria-live="polite"></div>
+          <div class="command-box"><code>cd ~/AISOS
+source .venv/bin/activate
+nano voice_alert/audio_test.py
+python voice_alert/audio_test.py</code><button class="copy-btn" data-copy="cd ~/AISOS\nsource .venv/bin/activate\nnano voice_alert/audio_test.py\npython voice_alert/audio_test.py">คัดลอก</button></div>
+          <div class="copy-feedback" aria-live="polite"></div>
+          <p><strong>ไม่ได้ยินเสียง?</strong> ตรวจว่าลำโพงเสียบ USB แล้ว ใช้ <code>aplay -l</code> ดูอุปกรณ์เสียง และลอง <code>speaker-test -t wav -c 2 -l 1</code></p>
+          <div class="checkpoint"><span>ผ่านเมื่อได้ยินเสียง และมีไฟล์ <code>data/sample/audio_test.wav</code></span><button class="done-btn" data-checkpoint="audio-test">ผ่านด่านเสียงแล้ว</button></div>
+        </article>
+        <article class="card" style="margin-top:14px">
+          <h3>แผนจากชุดทดสอบไปสู่ต้นแบบ</h3>
+          <div class="steps-list" style="margin-top:12px">
+            <div class="step-row"><span class="step-index">4</span><div><strong>จัดชุดภาพ</strong><p>ตรวจป้ายกำกับ 4 หมวดให้ถูกต้อง แบ่งภาพตามบุคคลก่อนแยก Train / Validation / Test เพื่อไม่ให้ภาพคนเดียวกันปนข้ามชุด</p></div></div>
+            <div class="step-row"><span class="step-index">5</span><div><strong>ฝึกและประเมินโมเดล</strong><p>ฝึกจาก Train เลือกค่าจาก Validation แล้วรายงานผลแยกครบทุกหมวดด้วย Test ที่ไม่เคยใช้ปรับโมเดล</p></div></div>
+            <div class="step-row"><span class="step-index">6</span><div><strong>ต่อกล้อง → AI → ผลลัพธ์</strong><p>ใช้ภาพจากกล้องป้อนโมเดล แสดงผลให้ครู/นักเรียนตรวจ และเล่นข้อความเสียงที่สุภาพเมื่อมีคนยืนยันผล</p></div></div>
+            <div class="step-row"><span class="step-index">7</span><div><strong>ทดลองกรณียากและปรับปรุง</strong><p>ลองแสงต่างกัน ภาพเบลอ และกรณีที่โมเดลไม่มั่นใจ แล้วให้ระบบขอคนตรวจแทนการสรุปเอง</p></div></div>
+          </div>
+          <div class="callout"><span aria-hidden="true">✅</span><div><strong>ต้นแบบถือว่าพร้อมสาธิตเมื่อ:</strong> ถ่ายภาพได้, แสดงผลครบ 4 หมวด, มีผลทดสอบแยกแต่ละหมวด, เล่นเสียงได้ และส่งกรณีที่ไม่มั่นใจให้คนตรวจ โดยเก็บข้อมูลทดลองไว้ในเครื่องเท่านั้น</div></div>
+          <div class="checkpoint"><span>ภารกิจ: กล้องและเสียงทำงานแยกกัน พร้อมเริ่มบทเรียนชุดภาพ</span><button class="done-btn" data-checkpoint="code-lab">ผ่านบทเรียนโค้ดแล้ว</button></div>
+        </article>
+      </section>
+
       <section id="dataset">
-        <div class="section-head"><div><div class="section-kicker">03 · DATA LAB</div><h2>สำรวจชุดภาพของทีม</h2><p class="section-sub">ตั้งต้นจากภาพ 4 กลุ่ม กลุ่มละ 100 ภาพ รวม 400 ภาพ</p></div><span class="badge">ตัวเลขแก้ไขได้</span></div>
+        <div class="section-head"><div><div class="section-kicker">04 · DATA LAB</div><h2>สำรวจชุดภาพของทีม</h2><p class="section-sub">ตั้งต้นจากภาพ 4 กลุ่ม กลุ่มละ 100 ภาพ รวม 400 ภาพ</p></div><span class="badge">ตัวเลขแก้ไขได้</span></div>
         <article class="card">
           <div class="data-summary">
             <div class="data-cards">
@@ -367,7 +516,7 @@ python3 -m venv --system-site-packages .venv</code><button class="copy-btn" data
       </section>
 
       <section id="ai-choice">
-        <div class="section-head"><div><div class="section-kicker">04 · PICK THE AI TASK</div><h2>ชุดภาพนี้สอน AI แบบไหน?</h2><p class="section-sub">เลือกชนิดงานให้ตรงกับป้ายกำกับที่มีอยู่ก่อนเริ่มฝึก</p></div></div>
+        <div class="section-head"><div><div class="section-kicker">05 · PICK THE AI TASK</div><h2>ชุดภาพนี้สอน AI แบบไหน?</h2><p class="section-sub">เลือกชนิดงานให้ตรงกับป้ายกำกับที่มีอยู่ก่อนเริ่มฝึก</p></div></div>
         <div class="grid two">
           <article class="card"><div class="icon-box blue">🏷️</div><h3>จำแนกภาพ (Image Classification)</h3><p>ดูภาพทั้งภาพแล้วเลือก 1 หมวด เช่น “หญิงถูกระเบียบ” หรือ “ชายผิดระเบียบ” เหมาะกับป้ายกำกับ 4 กลุ่มที่ทีมมีในตอนนี้</p><span class="badge">ภาพหนึ่งใบ → หมวดหนึ่งคำตอบ</span></article>
           <article class="card"><div class="icon-box coral">🔎</div><h3>ตรวจจับวัตถุ (Object Detection)</h3><p>หาตำแหน่งสิ่งของในภาพด้วยกรอบ เช่น ตีกรอบเนกไท เข็มขัด หรือถุงเท้า ต้องวาดกรอบและติดป้ายให้แต่ละชิ้นในภาพก่อน</p><span class="badge">ภาพหนึ่งใบ → วัตถุหลายชิ้นพร้อมตำแหน่ง</span></article>
@@ -386,7 +535,7 @@ python3 -m venv --system-site-packages .venv</code><button class="copy-btn" data
       </section>
 
       <section id="build">
-        <div class="section-head"><div><div class="section-kicker">05 · BUILD & LEARN</div><h2>ต่อระบบทีละส่วน</h2><p class="section-sub">แบ่งทีมให้รับผิดชอบชิ้นงานเล็ก ๆ แล้วนำมาประกอบเป็นต้นแบบ</p></div></div>
+        <div class="section-head"><div><div class="section-kicker">06 · BUILD & LEARN</div><h2>ต่อระบบทีละส่วน</h2><p class="section-sub">แบ่งทีมให้รับผิดชอบชิ้นงานเล็ก ๆ แล้วนำมาประกอบเป็นต้นแบบ</p></div></div>
         <div class="flow">
           <div class="flow-item"><div class="flow-icon">📷</div><strong>รับภาพ</strong><small>กล้อง USB ส่งภาพเข้ามา</small></div>
           <div class="flow-item"><div class="flow-icon">🧠</div><strong>วิเคราะห์</strong><small>โมเดลจัดภาพเข้าหมวด</small></div>
@@ -404,7 +553,7 @@ python3 -m venv --system-site-packages .venv</code><button class="copy-btn" data
       </section>
 
       <section id="privacy">
-        <div class="section-head"><div><div class="section-kicker">06 · RESPONSIBLE AI</div><h2>ดูแลภาพของเพื่อนร่วมโรงเรียน</h2><p class="section-sub">ภาพนักเรียนเป็นข้อมูลที่ควรเข้าถึงและใช้อย่างระมัดระวัง</p></div></div>
+        <div class="section-head"><div><div class="section-kicker">07 · RESPONSIBLE AI</div><h2>ดูแลภาพของเพื่อนร่วมโรงเรียน</h2><p class="section-sub">ภาพนักเรียนเป็นข้อมูลที่ควรเข้าถึงและใช้อย่างระมัดระวัง</p></div></div>
         <article class="card privacy-card">
           <div class="privacy-icon" aria-hidden="true">🛡️</div>
           <div><h3>กติกาก่อนเริ่มทดลอง</h3>
@@ -466,12 +615,18 @@ python3 -m venv --system-site-packages .venv</code><button class="copy-btn" data
     }
 
     document.querySelectorAll('.copy-btn').forEach(button => button.addEventListener('click', async () => {
-      const feedback = button.closest('.card').querySelector('.copy-feedback');
+      const panel = button.closest('.code-panel, .command-box');
+      const feedback = panel?.nextElementSibling?.classList.contains('copy-feedback')
+        ? panel.nextElementSibling
+        : button.closest('.card').querySelector('.copy-feedback');
       try {
-        await navigator.clipboard.writeText(button.dataset.copy.replace(/\\n/g, '\n'));
-        feedback.textContent = 'คัดลอกแล้ว — วางใน Terminal บน Raspberry Pi ได้เลย';
+        const textToCopy = button.dataset.copyTarget
+          ? document.getElementById(button.dataset.copyTarget).textContent.trim()
+          : button.dataset.copy.replace(/\\n/g, '\n');
+        await navigator.clipboard.writeText(textToCopy);
+        feedback.textContent = 'คัดลอกแล้ว — วางใน Thonny หรือ Terminal ได้เลย';
       } catch (_) {
-        feedback.textContent = 'เลือกข้อความในกรอบคำสั่งแล้วคัดลอกได้เลย';
+        feedback.textContent = 'คัดลอกไม่สำเร็จ ลองเลือกข้อความในกรอบแล้วคัดลอก';
       }
       window.setTimeout(() => { feedback.textContent = ''; }, 3200);
     }));
