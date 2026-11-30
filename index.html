@@ -332,7 +332,7 @@ python3 -m venv --system-site-packages .venv</code><button class="copy-btn" data
       </section>
 
       <section id="code-lab">
-        <div class="section-head"><div><div class="section-kicker">03 · CODE LAB</div><h2>ทดลองโค้ดกับอุปกรณ์จริง</h2><p class="section-sub">ทำให้สภาพแวดล้อม กล้อง และลำโพงผ่านทีละด่านก่อนเริ่มฝึก AI ทุกตัวอย่างทำงานได้จาก Terminal แม้ Pi จะไม่มี Desktop</p></div><span class="badge">บันทึกภาพไว้ในเครื่อง</span></div>
+        <div class="section-head"><div><div class="section-kicker">03 · CODE LAB</div><h2>ทดลองโค้ดกับอุปกรณ์จริง</h2><p class="section-sub">เริ่มด้วย Thonny บน Desktop เพื่อเขียนและรันโค้ด ใช้ Terminal สำหรับเตรียม environment และตรวจอุปกรณ์; ทุกบทมีคำสั่ง Terminal สำรอง</p></div><span class="badge">บันทึกภาพไว้ในเครื่อง</span></div>
         <div class="callout"><span aria-hidden="true">🧭</span><div><strong>เป้าหมายของบทนี้:</strong> เห็นคำว่า OpenCV พร้อมเลขเวอร์ชัน, ได้ไฟล์ภาพ <code>camera_test.jpg</code> และได้ยินเสียงสั้นจากลำโพง USB ก่อนทำภารกิจถัดไป</div></div>
         <div class="grid two" style="margin-top:14px">
           <article class="card">
@@ -359,8 +359,8 @@ ls -l /dev/video*</code><button class="copy-btn" data-copy="v4l2-ctl --list-devi
           <p>สร้างไฟล์ <code>camera/camera_test.py</code> แล้ววางโค้ดนี้ในไฟล์ จากนั้นบันทึกก่อนรัน ถ้าใช้ Thonny ให้เปิดไฟล์นี้จากโฟลเดอร์ AISOS แล้วกด Run</p>
           <div class="callout"><span aria-hidden="true">🔒</span><div><strong>ภาพทดสอบ:</strong> หันกล้องไปที่สิ่งของหรือกำแพงก่อน อย่าใช้ใบหน้านักเรียนทดสอบ และอย่าอัปโหลดภาพที่กล้องบันทึกขึ้นเว็บไซต์สาธารณะ</div></div>
           <div class="steps-list" style="margin-top:12px">
-            <div class="step-row"><span class="step-index">1</span><div><strong>เปิดไฟล์สำหรับแก้ไข</strong><p>ใน Terminal ใช้ <code>nano camera/camera_test.py</code> หรือเปิดไฟล์เดียวกันใน Thonny ถ้า Desktop พร้อมใช้งาน</p></div></div>
-            <div class="step-row"><span class="step-index">2</span><div><strong>วางโค้ดและบันทึก</strong><p>ถ้าใช้ nano กด Ctrl+O, Enter แล้ว Ctrl+X เพื่อกลับ Terminal</p></div></div>
+            <div class="step-row"><span class="step-index">1</span><div><strong>เปิดไฟล์สำหรับแก้ไข</strong><p>ใน Thonny เลือก File → New; ถ้าใช้ Terminal ให้เปิดด้วย <code>nano camera/camera_test.py</code></p></div></div>
+            <div class="step-row"><span class="step-index">2</span><div><strong>วางโค้ดและบันทึก</strong><p>ใน Thonny เลือก Save As → Home → AISOS → camera แล้วตั้งชื่อ <code>camera_test.py</code>; ถ้าใช้ nano กด Ctrl+O, Enter แล้ว Ctrl+X</p></div></div>
           </div>
           <div class="code-panel">
             <pre class="code-sample"><code id="camera-source">from pathlib import Path
@@ -418,7 +418,7 @@ python camera/camera_test.py --preview</code><button class="copy-btn" data-copy=
         </article>
         <article class="card" style="margin-top:14px">
           <div class="icon-box coral">🔊</div><h3>ด่าน 3 · สร้างและเล่นเสียงทดสอบ</h3>
-          <p>สร้างไฟล์ <code>voice_alert/audio_test.py</code> เพื่อสร้างเสียง beep สั้น ๆ แล้วส่งไปเล่นผ่านอุปกรณ์เสียงเริ่มต้นของ Pi ถ้าใช้ Thonny ให้เปิดไฟล์ใหม่ วางโค้ด แล้วบันทึกในโฟลเดอร์นี้</p>
+          <p>สร้างไฟล์ <code>voice_alert/audio_test.py</code> เพื่อสร้างเสียง beep สั้น ๆ แล้วส่งไปเล่นผ่านอุปกรณ์เสียงเริ่มต้นของ Pi ถ้าใช้ Thonny ให้เปิด File → New, วางโค้ด แล้ว Save As → Home → AISOS → voice_alert → <code>audio_test.py</code> จากนั้นกด Run</p>
           <div class="code-panel">
             <pre class="code-sample"><code id="audio-source">from pathlib import Path
 import math
